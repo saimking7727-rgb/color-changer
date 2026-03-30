@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Lighting Widget</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      transition: background 0.5s ease;
+      font-family: Arial;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="colorBtn">Change Mood 🎨</button>
+
+  <script>
+    // 🔒 IIFE → private scope ban gaya
+    (function () {
+      const colors = ["lightblue", "lightgreen", "lightcoral", "lavender", "peachpuff"];
+      let index = 0;
+
+      const button = document.getElementById("colorBtn");
+
+      button.addEventListener("click", function () {
+        document.body.style.background = colors[index];
+
+        index++;
+
+        // loop back
+        if (index >= colors.length) {
+          index = 0;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
